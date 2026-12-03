@@ -18,8 +18,9 @@ function Coding() {
                         key={project.slug}
                         project={project}
                         flipped={i % 2 === 1}
-                        // No arrow until the coding feature pages are ready; then add
-                        // basePath="/coding" linkLabel="Explore this project's features"
+                        // Only projects with a written-up detail page get the arrow.
+                        basePath={project.detail ? "/coding" : undefined}
+                        linkLabel="Explore this project's case study"
                     />
                 ))}
             </section>

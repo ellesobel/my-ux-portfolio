@@ -2943,3 +2943,186 @@ body:has(#content) {
         padding: 20px 18px;
     }
 }
+
+/* ---- Coding detail pages (Rat Pack) ---- */
+
+/* The tech chips sit right under the header, before the hero. */
+.coding-detail .stack-chips {
+    margin: 0 0 4px;
+}
+
+.coding-detail .stack-chips li {
+    border-radius: 999px;
+    background-color: var(--bkgrd);
+}
+
+.coding-detail .case-study-hero {
+    margin-top: 24px;
+}
+
+/* A screenshot of the site, so keep its top (the headings) in view. */
+.coding-detail .case-study-hero > img {
+    object-position: top;
+}
+
+/* Headline numbers, four across, two on tablets, stacked on small phones.
+   Same hard-shadow cards as the research findings. */
+.stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 28px 0 0;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 18px 20px;
+    background-color: var(--bkgrd);
+    border: 2px solid var(--words);
+    border-radius: 18px;
+    box-shadow: 4px 4px 0 var(--words);
+}
+
+.stat dd {
+    margin: 0;
+    font-family: Lemon Milk;
+    font-size: clamp(26px, 3.2vw, 36px);
+    line-height: 1.1;
+}
+
+.stat dt {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+}
+
+/* An accent bar on top of each number, cycling the site's colours. */
+.stat::before {
+    content: "";
+    order: 3;
+    width: 36px;
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    background-color: var(--acnt-pink);
+}
+
+.stat:nth-child(2)::before { background-color: var(--acnt-teal); }
+.stat:nth-child(3)::before { background-color: var(--acnt-orange); }
+.stat:nth-child(4)::before { background-color: var(--acnt-blue); }
+
+/* Feature rows on the coding page wear the page's pink on hover-free cards. */
+.coding-detail .feature-row .wide-img {
+    background-color: var(--bkgrd);
+}
+
+.coding-detail .feature-row h3 {
+    display: inline;
+    background: linear-gradient(transparent 60%, var(--acnt-pink) 60%);
+}
+
+.coding-detail .feature-row figcaption p {
+    margin-top: 12px;
+}
+
+.coding-detail .case-back:hover {
+    text-decoration-color: var(--acnt-pink);
+}
+
+.coding-detail .case-study-links a:hover {
+    background-color: var(--acnt-pink);
+}
+
+@media (max-width: 850px) {
+    .stat-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    /* The section grid is one column here; a span would add phantom columns. */
+    .coding-detail .case-study-section {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 340px) {
+    .stat-strip {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* The Live Site / Process Book / GitHub buttons stack, all one width. */
+.coding-detail .case-study-header .case-study-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.coding-detail .case-study-links a {
+    justify-content: space-between;
+}
+
+/* Wide screens: the title, meta and summary in one column, the buttons
+   beside all of them, so the summary doesn't drop to the last button. */
+@media (min-width: 851px) {
+    /* Top, not bottom: the button stack is taller than the text beside it,
+       and bottom alignment would push the title down. */
+    .coding-detail .case-study-header {
+        align-items: start;
+    }
+
+    .coding-detail .case-study-header > :not(.case-study-links) {
+        grid-column: 1;
+    }
+
+    .coding-detail .case-study-header .case-study-links {
+        grid-column: 2;
+        /* Row 1 is the back link; the stack starts level with the title. */
+        grid-row: 2 / span 3;
+        align-self: start;
+        margin-top: 6px;
+    }
+}
+
+@media (max-width: 850px) {
+    .coding-detail .case-study-header .case-study-links {
+        width: max-content;
+    }
+}
+
+/* Feature screenshots open large in the modal: a zoom cursor and the same
+   darkening on hover as the process thumbnails. */
+.highlight-zoom {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+}
+
+.highlight-zoom::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background-color: rgba(0, 0, 0, .35);
+    opacity: 0;
+    transition: opacity .2s ease;
+    pointer-events: none;
+}
+
+.highlight-zoom:hover::after,
+.highlight-zoom:focus-visible::after {
+    opacity: 1;
+}
+
+.highlight-zoom:focus-visible {
+    outline: 3px solid var(--acnt-pink);
+    outline-offset: 4px;
+    border-radius: 16px;
+}
