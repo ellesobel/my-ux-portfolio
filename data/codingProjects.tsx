@@ -50,55 +50,6 @@ const RAT_SKETCHES = [
 
 export const codingProjects: CodingProject[] = [
     {
-        slug: "plant-log",
-        title: "Plant Log",
-        summary: (
-            <>
-                A plant journal built with React and the <em>Perenual</em> API. Search
-                for a plant, add it to your garden with the date you got it and your
-                own notes, and flip its card to learn about it. When a plant dies, it
-                moves to the graveyard.
-            </>
-        ),
-        media: "browser",
-        image: BROWSER_FILLER,
-        video: "/images/plant/plant_demo.mp4",
-        features: [
-            {
-                name: "Live Search.",
-                blurb: "Look up any plant through the Perenual API and add it in one click.",
-                image: BROWSER_FILLER,
-            },
-            {
-                name: "Flip Cards.",
-                blurb: "Each plant flips to show care facts, with a Learn More view for the full description.",
-                image: BROWSER_FILLER,
-            },
-            {
-                name: "The Graveyard.",
-                blurb: "Plants that die move to the graveyard, so you can always remember them.",
-                image: BROWSER_FILLER,
-            },
-        ],
-        links: [
-            { label: "Live Site", href: "https://wustl-cse204a-sp2025-1.github.io/final-project-ellesobel/" },
-        ],
-        stack: ["React", "JavaScript", "Perenual API", "CSS"],
-        howItWorks: [
-            "Filler: how a search request reaches the Perenual API and comes back as cards.",
-            "Filler: where the garden is stored and how adding, editing, and moving a plant update it.",
-        ],
-        challenge: {
-            problem: "Filler: the trickiest part of building this.",
-            solution: "Filler: how I solved it, and what I'd do the same way next time.",
-        },
-        uxDetails: [
-            "Responsive for every screen wider than 375px.",
-            "Filler: loading, empty, and error states for search.",
-        ],
-        next: ["Filler: what I'd add or change next."],
-    },
-    {
         slug: "rat-pack",
         title: "Who Lives with the Rats?",
         meta: "Interactive data visualization · D3.js · Team of 2 · WashU, Fall 2026",
@@ -246,44 +197,51 @@ export const codingProjects: CodingProject[] = [
         },
     },
     {
-        slug: "image-gallery",
-        title: "Flower Image Gallery",
+        slug: "plant-log",
+        title: "Plant Log",
         summary: (
             <>
-                An interactive gallery of flower facts, built from scratch with HTML,
-                CSS, and JavaScript. Click any flower to open it in a modal. The layout
-                adapts from a wide desktop grid down to a phone.
+                A plant journal built with React and the <em>Perenual</em> API. Search
+                for a plant, add it to your garden with the date you got it and your
+                own notes, and flip its card to learn about it. When a plant dies, it
+                moves to the graveyard.
             </>
         ),
         media: "browser",
         image: BROWSER_FILLER,
-        video: "/images/flowers/gallery_web_demo.mp4",
+        video: "/images/plant/plant_demo.mp4",
         features: [
             {
-                name: "Modal View.",
-                blurb: "Click any flower to open it large with its facts.",
+                name: "Live Search.",
+                blurb: "Look up any plant through the Perenual API and add it in one click.",
                 image: BROWSER_FILLER,
             },
             {
-                name: "Responsive Grid.",
-                blurb: "Reflows from desktop to phone for every screen wider than 375px.",
+                name: "Flip Cards.",
+                blurb: "Each plant flips to show care facts, with a Learn More view for the full description.",
+                image: BROWSER_FILLER,
+            },
+            {
+                name: "The Graveyard.",
+                blurb: "Plants that die move to the graveyard, so you can always remember them.",
                 image: BROWSER_FILLER,
             },
         ],
         links: [
-            { label: "Live Site", href: "https://wustl-cse204a-sp2025-1.github.io/image-gallery-ellesobel/" },
+            { label: "Live Site", href: "https://wustl-cse204a-sp2025-1.github.io/final-project-ellesobel/" },
         ],
-        stack: ["HTML", "CSS", "JavaScript"],
+        stack: ["React", "JavaScript", "Perenual API", "CSS"],
         howItWorks: [
-            "Filler: how the gallery is built from data and how the modal opens and closes.",
+            "Filler: how a search request reaches the Perenual API and comes back as cards.",
+            "Filler: where the garden is stored and how adding, editing, and moving a plant update it.",
         ],
         challenge: {
             problem: "Filler: the trickiest part of building this.",
-            solution: "Filler: how I solved it.",
+            solution: "Filler: how I solved it, and what I'd do the same way next time.",
         },
         uxDetails: [
             "Responsive for every screen wider than 375px.",
-            "Filler: keyboard and focus handling for the modal.",
+            "Filler: loading, empty, and error states for search.",
         ],
         next: ["Filler: what I'd add or change next."],
     },

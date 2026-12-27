@@ -42,6 +42,29 @@ html,
     font-weight: 550;
 }
 
+/* No single word left alone on the last line. Set here rather than fixed in
+   the copy, because where a line breaks changes with the screen width. */
+p,
+li,
+dd,
+.feature-blurb {
+    text-wrap: pretty;
+}
+
+/* Short text has no spare lines to borrow from, so even its lines out. */
+h1,
+h2,
+h3,
+h4,
+dt,
+figcaption,
+.case-pull,
+.case-meta,
+.case-caption,
+.case-link-label {
+    text-wrap: balance;
+}
+
 html {
     overflow-x: hidden;
     overflow-x: clip;
@@ -732,12 +755,6 @@ body:has(.art-page) footer {
     text-wrap: nowrap;
 }
 
-#processing-link button:hover,
-#processing-link.active-link button {
-    background-color: var(--acnt-teal);
-    transition: .2s ease;
-}
-
 #art-link button:hover,
 #art-link.active-link button {
     background-color: var(--acnt-orange);
@@ -1301,10 +1318,6 @@ body:has(#content) {
         align-items: center;
     }
 
-    #image-gallery .text-and-content {
-        gap: 0px;
-    }
-
     ul {
         padding-right: 20px;
     }
@@ -1846,6 +1859,14 @@ body:has(#content) {
     text-align: justify;
     hyphens: auto;
     margin: 0;
+}
+
+/* The card's text column is too narrow to justify here: it stretched some
+   lines to gaps of eight spaces. */
+@media(max-width:1200px) {
+    .case-card .case-summary {
+        text-align: left;
+    }
 }
 
 /* ---- Case-study link + stretching arrow ---- */

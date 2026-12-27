@@ -17,9 +17,6 @@ function Home() {
                         <Link href="/coding" id="vscode-link">
                             <button>My Coding Projects</button>
                         </Link>
-                        {/* <Link href="/processing" id="processing-link">
-                            <button>My Processing Code-Art Projects</button>
-                        </Link> */}
                         <Link href="/other" id="art-link">
                             <button>My Misc. Art Projects</button>
                         </Link>
