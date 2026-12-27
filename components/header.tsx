@@ -20,9 +20,6 @@ function Header() {
                     <Link href="/coding" id="vscode-link" className={pathname?.startsWith('/coding') ? 'active-link' : ''}>
                         <button>Coding</button>
                     </Link>
-                    {/* <Link href="/processing" id="processing-link" className={pathname === '/processing' ? 'active-link' : ''}>
-                        <button>Processing</button>
-                    </Link> */}
                     <Link href="/other" id="art-link" className={pathname === '/other' ? 'active-link' : ''}>
                         <button>Art</button>
                     </Link>

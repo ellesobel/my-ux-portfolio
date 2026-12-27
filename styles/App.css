@@ -732,12 +732,6 @@ body:has(.art-page) footer {
     text-wrap: nowrap;
 }
 
-#processing-link button:hover,
-#processing-link.active-link button {
-    background-color: var(--acnt-teal);
-    transition: .2s ease;
-}
-
 #art-link button:hover,
 #art-link.active-link button {
     background-color: var(--acnt-orange);
@@ -1299,10 +1293,6 @@ body:has(#content) {
     .text-and-content {
         flex-direction: column;
         align-items: center;
-    }
-
-    #image-gallery .text-and-content {
-        gap: 0px;
     }
 
     ul {

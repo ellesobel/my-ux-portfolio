@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eliana Sobel's Portfolio
 
-## Getting Started
+My UX and coding portfolio: UI & design case studies, usability research, coding projects, and art. Built with Next.js, React, and TypeScript.
 
-First, run the development server:
+## What's inside
+
+| Page | What it shows |
+| --- | --- |
+| `/` | Who I am and what I do |
+| `/design` | Design projects and usability research, each with a case study |
+| `/coding` | Coding projects, led by *Who Lives with the Rats?*, a D3 map of NYC rat inspections |
+| `/other` | An art gallery wall |
+
+## Running it locally
+
+You'll need Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other commands: `npm run build` for a production build, `npm start` to serve that build, and `npm run lint` to check the code.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+- `pages/`: the routes. `design/[slug].tsx` and `coding/[slug].tsx` are the case-study templates.
+- `data/`: project text, links, and media. Most content edits happen here.
+- `components/`: project cards, galleries, header, and footer.
+- `styles/App.css`: all the styling.
+- `public/images/`: screenshots, demo videos, and artwork, in a folder per project.
+- `utils/`: video play/pause controls and loading placeholders.
 
-To learn more about Next.js, take a look at the following resources:
+## Adding a project
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Put its media in `public/images/<project>/`. Each demo `.mp4` needs a still with the same name as a `.jpg`, used as its poster.
+2. Add an entry to `data/designProjects.tsx` or `data/codingProjects.tsx`. Projects appear in the order they're listed.
+3. For a case study, fill in `caseStudy` (design) or `detail` (coding). Coding projects without a `detail` show as a card only.
