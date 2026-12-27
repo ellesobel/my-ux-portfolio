@@ -621,11 +621,11 @@ export const researchProjects: DesignProject[] = [
         logo: "/images/synaptrack/synaptrack%20logo.webp",
         summary: (
             <>
-                Usability research for <em>SynapTrack</em>, an app patients with
-                cervical myelopathy use at home to track their disease. I ran
-                think-aloud studies with 29 participants and turned what I saw into
-                UI/UX recommendations, so patients can test on their own and still
-                give their doctors accurate data.
+                I ran 29 think-aloud usability tests with control participants
+                for <em>SynapTrack</em>, an app for tracking cervical myelopathy
+                symptoms at home. My design recommendations help patients track
+                their progression over time, with more consistent results their
+                doctor can use to plan treatment.
             </>
         ),
         media: "phones",
