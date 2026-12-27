@@ -1861,6 +1861,14 @@ body:has(#content) {
     margin: 0;
 }
 
+/* The card's text column is too narrow to justify here: it stretched some
+   lines to gaps of eight spaces. */
+@media(max-width:1200px) {
+    .case-card .case-summary {
+        text-align: left;
+    }
+}
+
 /* ---- Case-study link + stretching arrow ---- */
 
 /* The link fills its column so the arrow has room to stretch. The whole

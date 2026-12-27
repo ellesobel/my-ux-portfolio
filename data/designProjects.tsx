@@ -175,8 +175,7 @@ export const designProjects: DesignProject[] = [
         summary: (
             <>
                 <em>Beyond Boring</em> reimagines PNC&#39;s mobile app and Apple Watch
-                experience to nudge customers toward budgeting and saving. Made with
-                Andrew Pandji and Gabrielle Barthelmy.
+                experience to nudge customers toward budgeting and saving.
             </>
         ),
         media: "phones",
