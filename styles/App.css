@@ -29,6 +29,12 @@
 }
 
 @font-face {
+    /* Plant Log's handwriting, in its design system only */
+    font-family: Caveat;
+    src: url(./fonts/Caveat-Regular.woff2);
+}
+
+@font-face {
     font-family: Gontserrat;
     src: url(./fonts/Gontserrat-Light.ttf);
 }
@@ -3192,12 +3198,115 @@ body:has(#content) {
     outline-offset: 3px;
 }
 
-/* A short paragraph under a section title, at a comfortable line length. */
-.case-note {
-    max-width: 720px;
+/* An intro of one card gets the whole row. */
+.coding-detail .case-study-section:only-child {
+    grid-column: 1 / -1;
+}
+
+.coding-detail .case-study-section:only-child p {
+    text-wrap: balance;
+}
+
+/* ---- Plant Log's design system: a portfolio card around the app's pieces ---- */
+.scrapbook-system {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 48px;
+    align-items: center;
+    padding: 32px 40px;
+    border-radius: 30px;
+    background-color: var(--proj-bkgrd);
+}
+
+.scrapbook-system p {
     margin: 0;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.5;
+}
+
+.scrapbook-colors {
+    grid-row: span 2;
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.scrapbook-colors li {
+    margin: 0;
+    font-size: 13px;
+}
+
+.scrapbook-colors span {
+    display: block;
+    height: 48px;
+    margin-bottom: 6px;
+    border: 2px solid var(--words);
+    border-radius: 12px;
+}
+
+.scrapbook-pieces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+    color: #33210c;
+}
+
+/* The app never uses bold. */
+.scrapbook-pieces span {
+    font-weight: 400;
+}
+
+.scrapbook-tape,
+.scrapbook-hand {
+    font-family: Caveat, cursive;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.scrapbook-tape {
+    padding: 2px 18px;
+    background-color: #dec494;
+    rotate: -2deg;
+    clip-path: polygon(0 0, 100% 0, 97% 18%, 100% 36%, 96% 55%, 99% 76%, 97% 100%, 2% 100%, 4% 80%, 0 62%, 3% 42%, 1% 22%);
+}
+
+.scrapbook-tag,
+.scrapbook-button {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+/* The hole is cut out of the tag, so the card shows through. */
+.scrapbook-tag {
+    padding: 7px 14px 7px 30px;
+    background: radial-gradient(circle at 17px 50%, transparent 4px, #d9b283 4.5px);
+    clip-path: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 70%, 0 30%);
+}
+
+.scrapbook-button {
+    padding: 6px 13px;
+    border: 1.5px solid #1f5803;
+    border-radius: 4px;
+    background-color: #fffaf2;
+    color: #1f5803;
+}
+
+@media (max-width: 850px) {
+    .scrapbook-system {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 26px 22px;
+    }
+
+    .scrapbook-colors {
+        grid-row: auto;
+        grid-column: auto;
+    }
 }
 
 /* ---- Before and after (Plant Log) ---- */
