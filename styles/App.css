@@ -3147,3 +3147,95 @@ body:has(#content) {
     outline-offset: 4px;
     border-radius: 16px;
 }
+
+/* ---- Before and after (Plant Log) ---- */
+
+/* Two whole screenshots side by side under what changed. */
+.before-after {
+    padding: 32px 40px 28px;
+    border-radius: 30px;
+    background-color: var(--proj-bkgrd);
+}
+
+.before-after h3 {
+    display: inline;
+    font-size: 20px;
+    background: linear-gradient(transparent 60%, var(--acnt-pink) 60%);
+}
+
+.before-after > p {
+    max-width: 720px;
+    margin: 12px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.case-figures.gallery.pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 20px;
+}
+
+.case-figures.gallery.pair img {
+    aspect-ratio: auto;
+}
+
+.case-figures.gallery.pair figcaption {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* The tour is recorded at 8:5. Show all of it, so the search bar at the top of
+   the app isn't cropped away. */
+#plant-log .web-video-crop,
+.coding-detail .case-study-hero > .web-video-crop {
+    aspect-ratio: 8 / 5;
+    max-height: none;
+}
+
+/* ---- Small interactions: short looping clips, three across ---- */
+.interaction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.interaction-grid li {
+    margin: 0;
+}
+
+/* The clips' own shape, so the grid doesn't jump as they load. */
+.interaction-grid .web-video-crop {
+    aspect-ratio: 4 / 3;
+}
+
+.interaction-grid h3 {
+    margin: 12px 0 4px;
+    font-size: 16px;
+}
+
+.interaction-grid p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+@media (max-width: 850px) {
+    .interaction-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .before-after {
+        padding: 26px 22px 22px;
+    }
+}
+
+/* Stacked on phones, where half a screenshot is too small to read. */
+@media (max-width: 650px) {
+    .interaction-grid,
+    .case-figures.gallery.pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

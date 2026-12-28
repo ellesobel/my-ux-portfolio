@@ -1,14 +1,20 @@
-// Detail page for a coding project with a written-up `detail`: headline
-// numbers, the site itself, its features one per row, then the process in
-// the same section cards as the design case studies.
+// Detail page for a coding project with a written-up `detail`: the site itself,
+// then whichever of these it has: headline numbers, before-and-afters, recorded
+// interactions, features one per row. Last, the process in the same section
+// cards as the design case studies.
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { codingProjects } from "../../data/codingProjects";
+import BeforeAfter from "../../components/beforeAfter";
+import DemoMedia, { DEMO_VIDEO_SELECTOR } from "../../components/demoMedia";
 import HighlightRows from "../../components/highlightRows";
+import InteractionGrid from "../../components/interactionGrid";
 import ProcessGallery from "../../components/processGallery";
+import { setupVideoToggles } from "../../utils/videoToggle";
 
 type Props = { slug: string };
 
@@ -26,7 +32,9 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => ({
 function CodingDetailPage({ slug }: Props) {
     const project = codingProjects.find((p) => p.slug === slug)!;
     const { title, meta, summary, links, stack } = project;
-    const { stats, hero, highlights, sections } = project.detail!;
+    const { stats, hero, heroVideo, comparisons, interactions, highlights, sections } = project.detail!;
+
+    useEffect(() => setupVideoToggles(DEMO_VIDEO_SELECTOR), [slug]);
 
     return (
         <div className="page design-page coding-page case-study coding-detail">
@@ -53,27 +61,51 @@ function CodingDetailPage({ slug }: Props) {
             </ul>
 
             <div className="case-study-hero">
-                <Image
-                    src={hero.src}
-                    alt={hero.alt}
-                    width={hero.width}
-                    height={hero.height}
-                    sizes="(max-width: 1100px) 100vw, 1100px"
-                    priority
-                />
+                {heroVideo ? (
+                    <DemoMedia frame="wide" image={hero.src} video={heroVideo} alt={hero.alt} />
+                ) : (
+                    <Image
+                        src={hero.src}
+                        alt={hero.alt}
+                        width={hero.width}
+                        height={hero.height}
+                        sizes="(max-width: 1100px) 100vw, 1100px"
+                        priority
+                    />
+                )}
             </div>
 
-            <dl className="stat-strip">
-                {stats.map((stat) => (
-                    <div key={stat.label} className="stat">
-                        <dt>{stat.label}</dt>
-                        <dd>{stat.value}</dd>
-                    </div>
-                ))}
-            </dl>
+            {stats && (
+                <dl className="stat-strip">
+                    {stats.map((stat) => (
+                        <div key={stat.label} className="stat">
+                            <dt>{stat.label}</dt>
+                            <dd>{stat.value}</dd>
+                        </div>
+                    ))}
+                </dl>
+            )}
 
-            <h2 className="case-section-title">Feature Highlights</h2>
-            <HighlightRows highlights={highlights} />
+            {comparisons && (
+                <>
+                    <h2 className="case-section-title">Before &amp; After</h2>
+                    <BeforeAfter comparisons={comparisons} />
+                </>
+            )}
+
+            {interactions && (
+                <>
+                    <h2 className="case-section-title">Small Interactions</h2>
+                    <InteractionGrid interactions={interactions} />
+                </>
+            )}
+
+            {highlights && (
+                <>
+                    <h2 className="case-section-title">Feature Highlights</h2>
+                    <HighlightRows highlights={highlights} />
+                </>
+            )}
 
             <h2 className="case-section-title">Process</h2>
             <section className="case-study-sections">

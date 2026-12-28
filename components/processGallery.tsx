@@ -10,7 +10,8 @@
 // width, so a screen is the same size whether its image holds two or three.
 //
 // The "lead" layout shows the first figure large with the rest in a 2 x 2
-// beside it, for a section the images carry (the music map's look).
+// beside it, for a section the images carry (the music map's look). "pair" sets
+// two whole images side by side, to compare them.
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
@@ -56,7 +57,7 @@ function sameScaleRows(set: { width: number; height: number }[]) {
 
 type Props = {
     figures: CaseFigure[];
-    layout?: "lead";
+    layout?: "lead" | "pair";
 };
 
 function ProcessGallery({ figures, layout }: Props) {
@@ -127,7 +128,7 @@ function ProcessGallery({ figures, layout }: Props) {
             <div className={`case-figures${figures.length > 1 ? " gallery" : ""}${layout ? ` ${layout}` : ""}`}>
                 {figures.map((figure, i) => (
                     <figure key={figure.src} className="case-figure">
-                        <button type="button" onClick={() => open(i)} aria-label={`View ${figure.caption ?? figure.alt} larger`}>
+                        <button type="button" onClick={() => open(i)} aria-label={`View ${layout === "pair" ? figure.alt : figure.caption ?? figure.alt} larger`}>
                             <Image
                                 src={figure.src}
                                 alt={figure.alt}
@@ -136,7 +137,9 @@ function ProcessGallery({ figures, layout }: Props) {
                                 sizes={
                                     layout === "lead" && i === 0
                                         ? "(max-width: 650px) 100vw, 560px"
-                                        : "(max-width: 650px) 50vw, 260px"
+                                        : layout === "pair"
+                                          ? "(max-width: 650px) 100vw, 520px"
+                                          : "(max-width: 650px) 50vw, 260px"
                                 }
                             />
                         </button>
