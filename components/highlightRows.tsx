@@ -82,7 +82,7 @@ function HighlightRows({ highlights }: { highlights: Highlight[] }) {
 
     return (
         <>
-            <section className="case-list" ref={listRef}>
+            <section className="feature-list" ref={listRef}>
                 {highlights.map((h, i) => (
                     <figure key={h.name} className={`feature-row${i % 2 === 1 ? " flipped" : ""}`}>
                         {h.video ? (

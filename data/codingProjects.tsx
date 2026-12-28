@@ -42,6 +42,8 @@ export type CodingDetail = {
     comparisons?: Comparison[];
     interactions?: Interaction[];
     highlights?: Highlight[];
+    // The story in brief, shown above the features. The sections go below them.
+    intro?: CaseSection[];
     sections?: CaseSection[];
 };
 
@@ -160,7 +162,7 @@ export const codingProjects: CodingProject[] = [
                     height: 1058,
                 },
             ],
-            sections: [
+            intro: [
                 {
                     heading: "The Question",
                     third: true,
@@ -188,6 +190,8 @@ export const codingProjects: CodingProject[] = [
                         </p>
                     ),
                 },
+            ],
+            sections: [
                 {
                     heading: "How We Built It",
                     body: (

@@ -2585,17 +2585,23 @@ body:has(#content) {
     background-color: var(--proj-bkgrd);
 }
 
-/* One feature per row: a big screenshot beside its explanation, alternating
-   sides like the cards. */
+/* All the features in one box, one per row: a big screenshot beside its
+   explanation, alternating sides like the cards. */
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding: 40px 48px;
+    border-radius: 30px;
+    background-color: var(--proj-bkgrd);
+}
+
 .feature-row {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     align-items: center;
     gap: 48px;
     margin: 0;
-    padding: 40px 48px;
-    border-radius: 30px;
-    background-color: var(--proj-bkgrd);
 }
 
 .feature-row.flipped {
@@ -2909,9 +2915,12 @@ body:has(#content) {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .feature-list {
+        padding: 28px 22px;
+    }
+
     .feature-row {
         gap: 20px;
-        padding: 28px 22px;
     }
 
     .feature-row.flipped > :first-child {

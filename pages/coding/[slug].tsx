@@ -1,7 +1,7 @@
 // Detail page for a coding project with a written-up `detail`: the site itself,
-// then whichever of these it has: headline numbers, before-and-afters, recorded
-// interactions, features one per row. Last, the process in the same section
-// cards as the design case studies.
+// then whichever of these it has: headline numbers, the story in brief,
+// before-and-afters, recorded interactions, features one per row. Last, the
+// process in the same section cards as the design case studies.
 
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { codingProjects } from "../../data/codingProjects";
+import type { CaseSection } from "../../data/designProjects";
 import BeforeAfter from "../../components/beforeAfter";
 import DemoMedia, { DEMO_VIDEO_SELECTOR } from "../../components/demoMedia";
 import HighlightRows from "../../components/highlightRows";
@@ -38,10 +39,27 @@ function Note({ heading, body }: { heading: string; body: string }) {
     );
 }
 
+function Sections({ sections }: { sections: CaseSection[] }) {
+    return (
+        <section className="case-study-sections">
+            {sections.map(({ heading, body, figures, layout, third }) => (
+                <div
+                    key={heading}
+                    className={`case-study-section${figures ? " has-figures" : ""}${third ? " third" : ""}`}
+                >
+                    <h3>{heading}</h3>
+                    {body}
+                    {figures && <ProcessGallery figures={figures} layout={layout} />}
+                </div>
+            ))}
+        </section>
+    );
+}
+
 function CodingDetailPage({ slug }: Props) {
     const project = codingProjects.find((p) => p.slug === slug)!;
     const { title, meta, summary, links, stack } = project;
-    const { stats, hero, heroVideo, opening, comparisons, interactions, highlights, sections } = project.detail!;
+    const { stats, hero, heroVideo, opening, comparisons, interactions, highlights, intro, sections } = project.detail!;
 
     useEffect(() => setupVideoToggles(DEMO_VIDEO_SELECTOR), [slug]);
 
@@ -97,6 +115,8 @@ function CodingDetailPage({ slug }: Props) {
 
             {opening && <Note {...opening} />}
 
+            {intro && <Sections sections={intro} />}
+
             {comparisons && (
                 <>
                     <h2 className="case-section-title">Before &amp; After</h2>
@@ -121,18 +141,7 @@ function CodingDetailPage({ slug }: Props) {
             {sections && (
                 <>
                     <h2 className="case-section-title">Process</h2>
-                    <section className="case-study-sections">
-                        {sections.map(({ heading, body, figures, layout, third }) => (
-                            <div
-                                key={heading}
-                                className={`case-study-section${figures ? " has-figures" : ""}${third ? " third" : ""}`}
-                            >
-                                <h3>{heading}</h3>
-                                {body}
-                                {figures && <ProcessGallery figures={figures} layout={layout} />}
-                            </div>
-                        ))}
-                    </section>
+                    <Sections sections={sections} />
                 </>
             )}
 
