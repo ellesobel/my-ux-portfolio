@@ -3148,6 +3148,41 @@ body:has(#content) {
     border-radius: 16px;
 }
 
+/* Recordings show whole, at their own shape: the controls being used are often
+   right at the edge. */
+.coding-detail .feature-row .web-video-crop {
+    aspect-ratio: auto;
+    height: auto;
+}
+
+.coding-detail .feature-row .video {
+    height: auto;
+}
+
+/* Opens a recording in the modal, since a click on it plays or pauses it. */
+.highlight-larger {
+    margin-top: 16px;
+    padding: 6px 14px;
+    border: 2px solid var(--words);
+    border-radius: 30px;
+    background: none;
+    color: var(--words);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.highlight-larger:hover {
+    border-style: dashed;
+    background-color: var(--acnt-pink);
+}
+
+.highlight-larger:focus-visible {
+    outline: 3px solid var(--acnt-pink);
+    outline-offset: 3px;
+}
+
 /* ---- Before and after (Plant Log) ---- */
 
 /* Two whole screenshots side by side under what changed. */
