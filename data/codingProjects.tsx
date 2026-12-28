@@ -1,11 +1,9 @@
 // Everything the Coding page and its feature pages show. Same shape as the
 // design projects so both pages share one card; the extra fields drive the
-// feature page that stands in for a case study. Images are fillers for now.
+// feature page that stands in for a case study.
 
 import type { ReactNode } from "react";
 import type { CaseFigure, CaseSection, DesignProject } from "./designProjects";
-
-const BROWSER_FILLER = "/images/placeholders/browser.svg";
 
 // A big screenshot beside its explanation on a project's detail page.
 export type Highlight = {
@@ -17,13 +15,29 @@ export type Highlight = {
     height: number;
 };
 
+// One screen of a redesign, before and after.
+export type Comparison = {
+    name: string;
+    body: ReactNode;
+    before: Omit<CaseFigure, "caption" | "set" | "sameScale">;
+    after: Omit<CaseFigure, "caption" | "set" | "sameScale">;
+};
+
+// A short looping recording of one interaction. Its still sits beside it with
+// the same name, as a .jpg.
+export type Interaction = { name: string; body: string; video: string };
+
 // A written-up project page. Only projects with one get the card's arrow
 // and a page at /coding/<slug>.
 export type CodingDetail = {
     // Headline numbers, shown in a strip under the header.
-    stats: { value: string; label: string }[];
+    stats?: { value: string; label: string }[];
     hero: CaseFigure;
-    highlights: Highlight[];
+    // A recording to show in place of the hero image.
+    heroVideo?: string;
+    comparisons?: Comparison[];
+    interactions?: Interaction[];
+    highlights?: Highlight[];
     sections: CaseSection[];
 };
 
@@ -39,6 +53,7 @@ export type CodingProject = DesignProject & {
 };
 
 const RAT = "/images/ratpack";
+const PLANT = "/images/plant";
 
 const RAT_SKETCHES = [
     { src: `${RAT}/process/sketch_a.jpg`, alt: "Sketch A: charts of citywide numbers with a Manhattan map overlay", width: 1600, height: 1200 },
@@ -199,50 +214,115 @@ export const codingProjects: CodingProject[] = [
     {
         slug: "plant-log",
         title: "Plant Log",
+        meta: "Web app and redesign · React · Class project, Spring 2025 · Redesigned December 2026",
         summary: (
             <>
-                A plant journal built with React and the <em>Perenual</em> API. Search
-                for a plant, add it to your garden with the date you got it and your
-                own notes, and flip its card to learn about it. When a plant dies, it
-                moves to the graveyard.
+                A plant journal built with React. Search for a plant, add it to your
+                garden, flip its card to see what it needs, and bury it in the graveyard
+                if it doesn&#39;t make it. I came back to redesign it as
+                a <em>scrapbook</em>, with a photo diary and watering reminders.
             </>
         ),
         media: "browser",
-        image: BROWSER_FILLER,
-        video: "/images/plant/plant_demo.mp4",
+        image: `${PLANT}/after/garden.jpg`,
+        video: `${PLANT}/demos/tour.mp4`,
         features: [
             {
-                name: "Live Search.",
-                blurb: "Look up any plant through the Perenual API and add it in one click.",
-                image: BROWSER_FILLER,
+                name: "Photo Diary.",
+                blurb: "Write about a plant, add photos, and see how far it has grown.",
+                image: `${PLANT}/after/plant.jpg`,
+            },
+            {
+                name: "Watering Tape.",
+                blurb: "Thirsty plants move to the front with a strip of tape. Click it once they're watered.",
+                image: `${PLANT}/after/garden.jpg`,
             },
             {
                 name: "Flip Cards.",
-                blurb: "Each plant flips to show care facts, with a Learn More view for the full description.",
-                image: BROWSER_FILLER,
-            },
-            {
-                name: "The Graveyard.",
-                blurb: "Plants that die move to the graveyard, so you can always remember them.",
-                image: BROWSER_FILLER,
+                blurb: "Your notes and the plant's care needs are on the back of its photo.",
+                image: `${PLANT}/after/card.jpg`,
             },
         ],
         links: [
-            { label: "Live Site", href: "https://wustl-cse204a-sp2025-1.github.io/final-project-ellesobel/" },
+            { label: "Live Site", href: "https://ellesobel.github.io/plant-log/" },
+            { label: "GitHub", href: "https://github.com/ellesobel/plant-log" },
         ],
-        stack: ["React", "JavaScript", "Perenual API", "CSS"],
-        howItWorks: [
-            "Filler: how a search request reaches the Perenual API and comes back as cards.",
-            "Filler: where the garden is stored and how adding, editing, and moving a plant update it.",
-        ],
-        challenge: {
-            problem: "Filler: the trickiest part of building this.",
-            solution: "Filler: how I solved it, and what I'd do the same way next time.",
+        stack: ["React", "JavaScript", "Framer Motion", "CSS", "Perenual API", "iNaturalist API"],
+        howItWorks: [],
+        challenge: { problem: "", solution: "" },
+        uxDetails: [],
+        next: [],
+        detail: {
+            hero: {
+                src: `${PLANT}/after/garden.jpg`,
+                alt: "A run through Plant Log: watering a plant, adding a new one, flipping a card, a plant's page and the diary",
+                width: 1920,
+                height: 1200,
+            },
+            heroVideo: `${PLANT}/demos/tour.mp4`,
+            comparisons: [
+                {
+                    name: "The garden",
+                    body: "Names used to cover the photos, and nothing told you which plant needed you. Now each card is an instant photo with its name and date underneath, and plants that need water come first.",
+                    before: { src: `${PLANT}/before/garden.jpg`, alt: "The old garden: photo cards with names over the pictures, off to the left of the page", width: 1920, height: 1200 },
+                    after: { src: `${PLANT}/after/garden.jpg`, alt: "The new garden: centered instant photos, two with a strip of tape that says Water today", width: 1920, height: 1200 },
+                },
+                {
+                    name: "The back of a card",
+                    body: "The old back had one note and two heavy buttons. The new one adds your latest diary entry on a taped slip and shows water, sun and care as icons you can read at a glance.",
+                    before: { src: `${PLANT}/before/card.jpg`, alt: "The old card back: a date, a note, Learn More and Add to Graveyard", width: 1280, height: 960 },
+                    after: { src: `${PLANT}/after/card.jpg`, alt: "The new card back: a pinned note, a handwritten diary slip, icon ratings and small icon buttons", width: 1280, height: 960 },
+                },
+                {
+                    name: "Finding a plant",
+                    body: "Searching for a lily used to bring up five results with the same name. Now each result also shows its scientific name, and the whole photo is the button.",
+                    before: { src: `${PLANT}/before/search.jpg`, alt: "Old search results: five cards named Lily Of The Nile, each with a Select button", width: 1920, height: 1200 },
+                    after: { src: `${PLANT}/after/search.jpg`, alt: "New search results: instant photos with common and scientific names under a kraft paper tag search bar", width: 1920, height: 1200 },
+                },
+                {
+                    name: "A plant's page",
+                    body: "This page only had facts about the species. Now it's about your plant too, with your note and its next watering at the top and its diary below.",
+                    before: { src: `${PLANT}/before/plant.jpg`, alt: "The old plant page: a photo, a paragraph and a short list of facts in small type", width: 1920, height: 1200 },
+                    after: { src: `${PLANT}/after/plant.jpg`, alt: "The new plant page: a pinned note, a watering reminder, the description and icon ratings", width: 1920, height: 1200 },
+                },
+            ],
+            interactions: [
+                { name: "Flip a card", body: "The photo turns over to show your notes and its care needs.", video: `${PLANT}/demos/flip.mp4` },
+                { name: "Water a plant", body: "Click the tape. It says Watered, comes off, and the card goes back to its place.", video: `${PLANT}/demos/water.mp4` },
+                { name: "Search as you type", body: "Suggestions fill in on the tag, and picking one shows its photos.", video: `${PLANT}/demos/search.mp4` },
+                { name: "Undo a goodbye", body: "A buried plant holds its spot for a few seconds, in case it was a slip.", video: `${PLANT}/demos/undo.mp4` },
+                { name: "Write in the diary", body: "Pick a plant, write a line, and the note lands on the wall.", video: `${PLANT}/demos/entry.mp4` },
+                { name: "Then and now", body: "A plant's first photo is taped over its latest. Open either one to read that day.", video: `${PLANT}/demos/thennow.mp4` },
+            ],
+            sections: [
+                {
+                    heading: "The Goal",
+                    third: true,
+                    body: <p className="case-pull">Turn a place to list plants into one worth coming back to.</p>,
+                },
+                {
+                    heading: "One Look",
+                    third: true,
+                    body: (
+                        <p>
+                            Everything is something you&#39;d find in a scrapbook: instant photos,
+                            tape, kraft tags, handwriting. The colors, corners, shadows and type
+                            sizes all come from one shared file, so new pieces match.
+                        </p>
+                    ),
+                },
+                {
+                    heading: "The Constraint",
+                    third: true,
+                    body: (
+                        <p>
+                            The plant database allows <strong>100 free requests a day</strong>. Searches
+                            and care facts are saved in the browser and reused, and iNaturalist fills
+                            in when a photo is missing.
+                        </p>
+                    ),
+                },
+            ],
         },
-        uxDetails: [
-            "Responsive for every screen wider than 375px.",
-            "Filler: loading, empty, and error states for search.",
-        ],
-        next: ["Filler: what I'd add or change next."],
     },
 ];
