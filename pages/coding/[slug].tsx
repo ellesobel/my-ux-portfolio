@@ -29,10 +29,19 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => ({
     props: { slug: String(params?.slug) },
 });
 
+function Note({ heading, body }: { heading: string; body: string }) {
+    return (
+        <>
+            <h2 className="case-section-title">{heading}</h2>
+            <p className="case-note">{body}</p>
+        </>
+    );
+}
+
 function CodingDetailPage({ slug }: Props) {
     const project = codingProjects.find((p) => p.slug === slug)!;
     const { title, meta, summary, links, stack } = project;
-    const { stats, hero, heroVideo, comparisons, interactions, highlights, sections } = project.detail!;
+    const { stats, hero, heroVideo, opening, closing, comparisons, interactions, highlights, sections } = project.detail!;
 
     useEffect(() => setupVideoToggles(DEMO_VIDEO_SELECTOR), [slug]);
 
@@ -86,6 +95,8 @@ function CodingDetailPage({ slug }: Props) {
                 </dl>
             )}
 
+            {opening && <Note {...opening} />}
+
             {comparisons && (
                 <>
                     <h2 className="case-section-title">Before &amp; After</h2>
@@ -107,19 +118,25 @@ function CodingDetailPage({ slug }: Props) {
                 </>
             )}
 
-            <h2 className="case-section-title">Process</h2>
-            <section className="case-study-sections">
-                {sections.map(({ heading, body, figures, layout, third }) => (
-                    <div
-                        key={heading}
-                        className={`case-study-section${figures ? " has-figures" : ""}${third ? " third" : ""}`}
-                    >
-                        <h3>{heading}</h3>
-                        {body}
-                        {figures && <ProcessGallery figures={figures} layout={layout} />}
-                    </div>
-                ))}
-            </section>
+            {sections && (
+                <>
+                    <h2 className="case-section-title">Process</h2>
+                    <section className="case-study-sections">
+                        {sections.map(({ heading, body, figures, layout, third }) => (
+                            <div
+                                key={heading}
+                                className={`case-study-section${figures ? " has-figures" : ""}${third ? " third" : ""}`}
+                            >
+                                <h3>{heading}</h3>
+                                {body}
+                                {figures && <ProcessGallery figures={figures} layout={layout} />}
+                            </div>
+                        ))}
+                    </section>
+                </>
+            )}
+
+            {closing && <Note {...closing} />}
         </div>
     );
 }

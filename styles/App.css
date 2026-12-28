@@ -3183,6 +3183,14 @@ body:has(#content) {
     outline-offset: 3px;
 }
 
+/* A short paragraph under a section title, at a comfortable line length. */
+.case-note {
+    max-width: 720px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
 /* ---- Before and after (Plant Log) ---- */
 
 /* Two whole screenshots side by side under what changed. */
@@ -3227,10 +3235,10 @@ body:has(#content) {
     max-height: none;
 }
 
-/* ---- Small interactions: short looping clips, three across ---- */
+/* ---- Small interactions: short looping clips, two across ---- */
 .interaction-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 24px;
     margin: 0;
     padding: 0;
@@ -3258,10 +3266,6 @@ body:has(#content) {
 }
 
 @media (max-width: 850px) {
-    .interaction-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .before-after {
         padding: 26px 22px 22px;
     }
