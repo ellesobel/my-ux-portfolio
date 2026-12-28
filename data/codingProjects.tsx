@@ -37,10 +37,12 @@ export type CodingDetail = {
     hero: CaseFigure;
     // A recording to show in place of the hero image.
     heroVideo?: string;
+    // A short note under the hero: the story.
+    opening?: { heading: string; body: string };
     comparisons?: Comparison[];
     interactions?: Interaction[];
     highlights?: Highlight[];
-    sections: CaseSection[];
+    sections?: CaseSection[];
 };
 
 export type CodingProject = DesignProject & {
@@ -229,13 +231,12 @@ export const codingProjects: CodingProject[] = [
     {
         slug: "plant-log",
         title: "Plant Log",
-        meta: "Web app and redesign · React · Class project, Spring 2025 · Redesigned December 2026",
+        meta: "Solo project · Design and code · React · 2025, redesigned with Claude Code in 2026",
         summary: (
             <>
-                A plant journal built with React. Search for a plant, add it to your
-                garden, flip its card to see what it needs, and bury it in the graveyard
-                if it doesn&#39;t make it. I came back to redesign it as
-                a <em>scrapbook</em>, with a photo diary and watering reminders.
+                Add plants to your garden and flip each polaroid to see what they need.
+                Track their progress with diary entries and photos. When one dies, bury
+                it in the plant graveyard.
             </>
         ),
         media: "browser",
@@ -244,17 +245,17 @@ export const codingProjects: CodingProject[] = [
         features: [
             {
                 name: "Photo Diary.",
-                blurb: "Write about a plant, add photos, and see how far it has grown.",
+                blurb: "See how much your plant has grown.",
                 image: `${PLANT}/after/plant.jpg`,
             },
             {
                 name: "Watering Tape.",
-                blurb: "Thirsty plants move to the front with a strip of tape. Click it once they're watered.",
+                blurb: "Pins thirsty plants to the front of the garden.",
                 image: `${PLANT}/after/garden.jpg`,
             },
             {
                 name: "Flip Cards.",
-                blurb: "Your notes and the plant's care needs are on the back of its photo.",
+                blurb: "Notes and care needs on the back.",
                 image: `${PLANT}/after/card.jpg`,
             },
         ],
@@ -270,73 +271,39 @@ export const codingProjects: CodingProject[] = [
         detail: {
             hero: {
                 src: `${PLANT}/after/garden.jpg`,
-                alt: "A run through Plant Log: watering a plant, adding a new one, flipping a card, a plant's page and the diary",
+                alt: "A run through Plant Log: watering a plant, adding a new one, flipping a card, a plant's page, and the diary",
                 width: 1920,
                 height: 1200,
             },
             heroVideo: `${PLANT}/demos/tour.mp4`,
+            opening: {
+                heading: "Why I Came Back",
+                body: "I was revisiting old projects and wasn't happy with this one anymore. I'd grown a lot since, and I was curious what I could do with Claude Code. I rebuilt it around a scrapbook design system, with every color, shadow, and type size in one shared file.",
+            },
             comparisons: [
                 {
                     name: "The garden",
-                    body: "Names used to cover the photos, and nothing told you which plant needed you. Now each card is an instant photo with its name and date underneath, and plants that need water come first.",
+                    body: "Names used to block the photos, and you had to open a new page to find any care info. Now the photos are clear, and care needs are one flip away.",
                     before: { src: `${PLANT}/before/garden.jpg`, alt: "The old garden: photo cards with names over the pictures, off to the left of the page", width: 1920, height: 1200 },
                     after: { src: `${PLANT}/after/garden.jpg`, alt: "The new garden: centered instant photos, two with a strip of tape that says Water today", width: 1920, height: 1200 },
                 },
                 {
                     name: "The back of a card",
-                    body: "The old back had one note and two heavy buttons. The new one adds your latest diary entry on a taped slip and shows water, sun and care as icons you can read at a glance.",
-                    before: { src: `${PLANT}/before/card.jpg`, alt: "The old card back: a date, a note, Learn More and Add to Graveyard", width: 1280, height: 960 },
-                    after: { src: `${PLANT}/after/card.jpg`, alt: "The new card back: a pinned note, a handwritten diary slip, icon ratings and small icon buttons", width: 1280, height: 960 },
-                },
-                {
-                    name: "Finding a plant",
-                    body: "Searching for a lily used to bring up five results with the same name. Now each result also shows its scientific name, and the whole photo is the button.",
-                    before: { src: `${PLANT}/before/search.jpg`, alt: "Old search results: five cards named Lily Of The Nile, each with a Select button", width: 1920, height: 1200 },
-                    after: { src: `${PLANT}/after/search.jpg`, alt: "New search results: instant photos with common and scientific names under a kraft paper tag search bar", width: 1920, height: 1200 },
+                    body: "Care needs are icons now, so they're easier to read. I also added icons for writing an entry and killing a plant.",
+                    before: { src: `${PLANT}/before/card.jpg`, alt: "The old card back: a date, a note, Learn More, and Add to Graveyard", width: 1280, height: 960 },
+                    after: { src: `${PLANT}/after/card.jpg`, alt: "The new card back: a pinned note, a handwritten diary slip, icon ratings, and small icon buttons", width: 1280, height: 960 },
                 },
                 {
                     name: "A plant's page",
-                    body: "This page only had facts about the species. Now it's about your plant too, with your note and its next watering at the top and its diary below.",
-                    before: { src: `${PLANT}/before/plant.jpg`, alt: "The old plant page: a photo, a paragraph and a short list of facts in small type", width: 1920, height: 1200 },
-                    after: { src: `${PLANT}/after/plant.jpg`, alt: "The new plant page: a pinned note, a watering reminder, the description and icon ratings", width: 1920, height: 1200 },
+                    body: "This page only had facts about the species. Now it's about your plant too, with your note, next watering, and diary entries.",
+                    before: { src: `${PLANT}/before/plant.jpg`, alt: "The old plant page: a photo, a paragraph, and a short list of facts in small type", width: 1920, height: 1200 },
+                    after: { src: `${PLANT}/after/plant.jpg`, alt: "The new plant page: a pinned note, a watering reminder, the description, and icon ratings", width: 1920, height: 1200 },
                 },
             ],
             interactions: [
-                { name: "Flip a card", body: "The photo turns over to show your notes and its care needs.", video: `${PLANT}/demos/flip.mp4` },
-                { name: "Water a plant", body: "Click the tape. It says Watered, comes off, and the card goes back to its place.", video: `${PLANT}/demos/water.mp4` },
-                { name: "Search as you type", body: "Suggestions fill in on the tag, and picking one shows its photos.", video: `${PLANT}/demos/search.mp4` },
-                { name: "Undo a goodbye", body: "A buried plant holds its spot for a few seconds, in case it was a slip.", video: `${PLANT}/demos/undo.mp4` },
-                { name: "Write in the diary", body: "Pick a plant, write a line, and the note lands on the wall.", video: `${PLANT}/demos/entry.mp4` },
-                { name: "Then and now", body: "A plant's first photo is taped over its latest. Open either one to read that day.", video: `${PLANT}/demos/thennow.mp4` },
-            ],
-            sections: [
-                {
-                    heading: "The Goal",
-                    third: true,
-                    body: <p className="case-pull">Turn a place to list plants into one worth coming back to.</p>,
-                },
-                {
-                    heading: "One Look",
-                    third: true,
-                    body: (
-                        <p>
-                            Everything is something you&#39;d find in a scrapbook: instant photos,
-                            tape, kraft tags, handwriting. The colors, corners, shadows and type
-                            sizes all come from one shared file, so new pieces match.
-                        </p>
-                    ),
-                },
-                {
-                    heading: "The Constraint",
-                    third: true,
-                    body: (
-                        <p>
-                            The plant database allows <strong>100 free requests a day</strong>. Searches
-                            and care facts are saved in the browser and reused, and iNaturalist fills
-                            in when a photo is missing.
-                        </p>
-                    ),
-                },
+                { name: "Water a plant", body: "Thirsty plants sit at the top. Clear the tape once you've watered them.", video: `${PLANT}/demos/water.mp4` },
+                { name: "Undo", body: "The old site was too unforgiving. Now you get a few seconds to bring a plant back.", video: `${PLANT}/demos/undo.mp4` },
+                { name: "Then and now", body: "A sentimental look at how far your plant has come.", video: `${PLANT}/demos/thennow.mp4` },
             ],
         },
     },
