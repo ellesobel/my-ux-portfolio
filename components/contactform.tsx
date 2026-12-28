@@ -45,8 +45,8 @@ function ContactForm() {
                     </span>
                     <span className="copy-done" aria-hidden="true">Copied!</span>
                 </button>
-                <a href="https://www.linkedin.com/in/eliana-sobel-4b1801289/">LinkedIn</a>
-                <a href="https://github.com/ellesobel">GitHub</a>
+                <a href="https://www.linkedin.com/in/eliana-sobel-4b1801289/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/ellesobel" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
             <span className="copy-status" role="status">{copied ? "Email address copied" : ""}</span>
         </div>

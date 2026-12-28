@@ -848,8 +848,8 @@ body:has(.art-page) footer {
     display: flex;
     gap: 20px;
     /* 10% — the gutter main, #content and the footer all use, so the nav's
-       right edge lines up with the contact links below it (it sat at 5% of an
-       oversized box, ~52px from the edge against the footer's 10%) */
+       right edge lines up with the content below it (it sat at 5% of an
+       oversized box, ~52px from the edge against the content's 10%) */
     margin-right: 10%;
     transition: .3s ease;
 }
@@ -861,7 +861,7 @@ body:has(.art-page) footer {
 #header h3 {
     align-self: center;
     cursor: default;
-    /* Matches the footer's "Get in touch" and the content column (was 20px) */
+    /* Matches the content column (was 20px) */
     margin-left: 10%;
 }
 
@@ -899,7 +899,7 @@ main {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 15px 30px;
     /* Equal above and below, and 5vh in total like the header, so the two bars
        come out the same height */
@@ -1625,7 +1625,6 @@ body:has(#content) {
     }
 
     #contact-form {
-        justify-content: center;
         padding: 14px 16px;
     }
 
