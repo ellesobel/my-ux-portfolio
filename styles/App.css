@@ -854,8 +854,8 @@ body:has(.art-page) footer {
     display: flex;
     gap: 20px;
     /* 10% — the gutter main, #content and the footer all use, so the nav's
-       right edge lines up with the contact links below it (it sat at 5% of an
-       oversized box, ~52px from the edge against the footer's 10%) */
+       right edge lines up with the content below it (it sat at 5% of an
+       oversized box, ~52px from the edge against the content's 10%) */
     margin-right: 10%;
     transition: .3s ease;
 }
@@ -867,7 +867,7 @@ body:has(.art-page) footer {
 #header h3 {
     align-self: center;
     cursor: default;
-    /* Matches the footer's "Get in touch" and the content column (was 20px) */
+    /* Matches the content column (was 20px) */
     margin-left: 10%;
 }
 
@@ -905,9 +905,11 @@ main {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 15px 30px;
-    padding: 28px 10%;
+    /* Equal above and below, and 5vh in total like the header, so the two bars
+       come out the same height */
+    padding: 2.5vh 10%;
 }
 
 #contact-form h3 {
@@ -922,10 +924,13 @@ main {
     gap: 15px;
 }
 
-#contact-links a {
+#contact-links a,
+#contact-links button {
     padding: 8px 16px;
     border-radius: 30px;
     border: 3px solid var(--words);
+    background-color: var(--bkgrd);
+    line-height: normal;
     color: var(--words);
     text-decoration: none;
     font-size: 15px;
@@ -933,15 +938,73 @@ main {
     transition: .2s ease;
 }
 
-#contact-links a:hover {
+#contact-links a:hover,
+#contact-links button:hover {
     box-shadow: 5px 5px var(--words);
+}
+
+#copy-email {
+    position: relative;
+    cursor: pointer;
+}
+
+/* The global `*` weight would otherwise thin this next to the other buttons */
+#copy-email span {
+    font-weight: inherit;
+}
+
+.copy-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.email-short {
+    display: none;
+}
+
+.copy-done {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+}
+
+#copy-email.copied .copy-label {
+    visibility: hidden;
+}
+
+#copy-email.copied .copy-done {
+    visibility: visible;
+}
+
+/* With the full address, the three buttons no longer fit beside the heading */
+@media(max-width:850px) {
+    .email-full {
+        display: none;
+    }
+
+    .email-short {
+        display: inline;
+    }
+}
+
+/* Read out by screen readers when the address is copied */
+.copy-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 footer {
     width: 100vw;
     font-size: 12px;
-    padding-bottom: 10px;
-    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    position: relative;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     background-color: var(--prpl);
     border-top: 3px dashed var(--words);
     flex-shrink: 0;
@@ -998,12 +1061,6 @@ body:has(#content) {
     display: flex;
     flex-direction: column;
     justify-content: center;
-}
-
-/* Shrink the contact footer on the locked homepage so it doesn't crowd content */
-#__next:has(#content) #contact-form {
-    padding-top: 15px;
-    padding-bottom: 15px;
 }
 
 
@@ -1574,7 +1631,6 @@ body:has(#content) {
     }
 
     #contact-form {
-        justify-content: center;
         padding: 14px 16px;
     }
 
@@ -1587,7 +1643,8 @@ body:has(#content) {
         gap: 10px;
     }
 
-    #contact-links a {
+    #contact-links a,
+    #contact-links button {
         font-size: 13px;
         padding: 7px 14px;
         white-space: nowrap;
@@ -1627,7 +1684,8 @@ body:has(#content) {
         padding: 12px 10px;
     }
 
-    #contact-links a {
+    #contact-links a,
+    #contact-links button {
         font-size: 12px;
         padding: 6px 11px;
     }
