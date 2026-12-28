@@ -106,7 +106,7 @@ function CodingDetailPage({ slug }: Props) {
 
             {interactions && (
                 <>
-                    <h2 className="case-section-title">Small Interactions</h2>
+                    <h2 className="case-section-title">Feature Highlights</h2>
                     <InteractionGrid interactions={interactions} />
                 </>
             )}
