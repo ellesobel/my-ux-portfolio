@@ -3,6 +3,7 @@
 // feature page that stands in for a case study.
 
 import type { ReactNode } from "react";
+import ScrapbookSystem from "../components/scrapbookSystem";
 import type { CaseFigure, CaseSection, DesignProject } from "./designProjects";
 
 // A big screenshot beside its explanation on a project's detail page, or a
@@ -37,13 +38,13 @@ export type CodingDetail = {
     hero: CaseFigure;
     // A recording to show in place of the hero image.
     heroVideo?: string;
-    // A short note under the hero: the story.
-    opening?: { heading: string; body: string };
     comparisons?: Comparison[];
     interactions?: Interaction[];
     highlights?: Highlight[];
     // The story in brief, shown above the features. The sections go below them.
     intro?: CaseSection[];
+    // The project's design system in miniature, near the end of the page.
+    designSystem?: ReactNode;
     sections?: CaseSection[];
 };
 
@@ -280,10 +281,19 @@ export const codingProjects: CodingProject[] = [
                 height: 1200,
             },
             heroVideo: `${PLANT}/demos/tour.mp4`,
-            opening: {
-                heading: "Why I Came Back",
-                body: "I was revisiting old projects and wasn't happy with this one anymore. I'd grown a lot since, and I was curious what I could do with Claude Code. I rebuilt it around a scrapbook design system, with every color, shadow, and type size in one shared file.",
-            },
+            intro: [
+                {
+                    heading: "Why I Revisited This Project",
+                    body: (
+                        <p>
+                            I was looking back at old projects and wasn&#39;t happy with this one
+                            anymore. I&#39;d grown a lot since, and I was curious what I could do
+                            with Claude Code.
+                        </p>
+                    ),
+                },
+            ],
+            designSystem: <ScrapbookSystem />,
             comparisons: [
                 {
                     name: "The garden",

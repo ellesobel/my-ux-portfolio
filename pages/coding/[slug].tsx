@@ -30,15 +30,6 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => ({
     props: { slug: String(params?.slug) },
 });
 
-function Note({ heading, body }: { heading: string; body: string }) {
-    return (
-        <>
-            <h2 className="case-section-title">{heading}</h2>
-            <p className="case-note">{body}</p>
-        </>
-    );
-}
-
 function Sections({ sections }: { sections: CaseSection[] }) {
     return (
         <section className="case-study-sections">
@@ -59,7 +50,7 @@ function Sections({ sections }: { sections: CaseSection[] }) {
 function CodingDetailPage({ slug }: Props) {
     const project = codingProjects.find((p) => p.slug === slug)!;
     const { title, meta, summary, links, stack } = project;
-    const { stats, hero, heroVideo, opening, comparisons, interactions, highlights, intro, sections } = project.detail!;
+    const { stats, hero, heroVideo, comparisons, interactions, highlights, designSystem, intro, sections } = project.detail!;
 
     useEffect(() => setupVideoToggles(DEMO_VIDEO_SELECTOR), [slug]);
 
@@ -113,8 +104,6 @@ function CodingDetailPage({ slug }: Props) {
                 </dl>
             )}
 
-            {opening && <Note {...opening} />}
-
             {intro && <Sections sections={intro} />}
 
             {comparisons && (
@@ -138,13 +127,19 @@ function CodingDetailPage({ slug }: Props) {
                 </>
             )}
 
+            {designSystem && (
+                <>
+                    <h2 className="case-section-title">Design System</h2>
+                    {designSystem}
+                </>
+            )}
+
             {sections && (
                 <>
                     <h2 className="case-section-title">Process</h2>
                     <Sections sections={sections} />
                 </>
             )}
-
         </div>
     );
 }
