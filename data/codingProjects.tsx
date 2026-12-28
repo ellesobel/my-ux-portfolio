@@ -37,9 +37,8 @@ export type CodingDetail = {
     hero: CaseFigure;
     // A recording to show in place of the hero image.
     heroVideo?: string;
-    // A short note under the hero (the story) and one at the end of the page.
+    // A short note under the hero: the story.
     opening?: { heading: string; body: string };
-    closing?: { heading: string; body: string };
     comparisons?: Comparison[];
     interactions?: Interaction[];
     highlights?: Highlight[];
@@ -279,7 +278,7 @@ export const codingProjects: CodingProject[] = [
             heroVideo: `${PLANT}/demos/tour.mp4`,
             opening: {
                 heading: "Why I Came Back",
-                body: "I was revisiting old projects and wasn't happy with this one anymore. I'd grown a lot through my coursework since, and I was curious what I could do with Claude Code.",
+                body: "I was revisiting old projects and wasn't happy with this one anymore. I'd grown a lot since, and I was curious what I could do with Claude Code. I rebuilt it around a scrapbook design system, with every color, shadow, and type size in one shared file.",
             },
             comparisons: [
                 {
@@ -302,15 +301,10 @@ export const codingProjects: CodingProject[] = [
                 },
             ],
             interactions: [
-                { name: "Water a plant", body: "Plants that need water sit at the top of your garden. Clear the tape once you've watered them.", video: `${PLANT}/demos/water.mp4` },
-                { name: "Search suggestions", body: "Plant names are hard to remember, and harder to spell.", video: `${PLANT}/demos/search.mp4` },
-                { name: "Undo", body: "The old site was too unforgiving. Now a buried plant leaves a ghost spot in the garden for a few seconds, so you can bring it back.", video: `${PLANT}/demos/undo.mp4` },
+                { name: "Water a plant", body: "Thirsty plants sit at the top. Clear the tape once you've watered them.", video: `${PLANT}/demos/water.mp4` },
+                { name: "Undo", body: "The old site was too unforgiving. Now you get a few seconds to bring a plant back.", video: `${PLANT}/demos/undo.mp4` },
                 { name: "Then and now", body: "A sentimental look at how far your plant has come.", video: `${PLANT}/demos/thennow.mp4` },
             ],
-            closing: {
-                heading: "Design System",
-                body: "Inspired by a scrapbook: instant photos, tape, kraft tags, and handwriting. Colors, corners, shadows, and type sizes all come from one shared file, which keeps it cohesive.",
-            },
         },
     },
 ];

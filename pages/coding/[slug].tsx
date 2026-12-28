@@ -41,7 +41,7 @@ function Note({ heading, body }: { heading: string; body: string }) {
 function CodingDetailPage({ slug }: Props) {
     const project = codingProjects.find((p) => p.slug === slug)!;
     const { title, meta, summary, links, stack } = project;
-    const { stats, hero, heroVideo, opening, closing, comparisons, interactions, highlights, sections } = project.detail!;
+    const { stats, hero, heroVideo, opening, comparisons, interactions, highlights, sections } = project.detail!;
 
     useEffect(() => setupVideoToggles(DEMO_VIDEO_SELECTOR), [slug]);
 
@@ -136,7 +136,6 @@ function CodingDetailPage({ slug }: Props) {
                 </>
             )}
 
-            {closing && <Note {...closing} />}
         </div>
     );
 }
