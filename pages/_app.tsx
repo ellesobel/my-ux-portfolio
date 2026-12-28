@@ -19,6 +19,9 @@ export default function App({ Component, pageProps }: AppProps) {
             content wider than the screen — which showed up as a strip of dead
             space down the right-hand side on a phone. */}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </Head>
       <Header />
       <main>
