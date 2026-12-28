@@ -1,40 +1,15 @@
-// Short looping recordings of single interactions, in a grid. Each one starts
-// by itself the first time it's mostly on screen, unless the visitor prefers
-// reduced motion, and pauses while it's off screen. The usual play/pause
-// control still works, and a clip someone paused stays paused.
+// Short looping recordings of single interactions, in a grid. They play while
+// on screen (utils/useAutoplayInView.ts).
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import type { Interaction } from "../data/codingProjects";
+import { useAutoplayInView } from "../utils/useAutoplayInView";
 import DemoMedia from "./demoMedia";
 
 function InteractionGrid({ interactions }: { interactions: Interaction[] }) {
     const gridRef = useRef<HTMLUListElement>(null);
 
-    useEffect(() => {
-        const videos = gridRef.current?.querySelectorAll("video") ?? [];
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        // Clips to play when they're next on screen: all of them at first, then
-        // only those that were still playing when they left it.
-        const waiting = new Set<Element>(videos);
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach(({ target, isIntersecting }) => {
-                    const video = target as HTMLVideoElement;
-                    if (isIntersecting && waiting.delete(video)) {
-                        // Refused in some power-saving modes; the button still plays it.
-                        video.play().catch(() => {});
-                    } else if (!isIntersecting && !video.paused) {
-                        waiting.add(video);
-                        video.pause();
-                    }
-                });
-            },
-            { threshold: 0.6 },
-        );
-        videos.forEach((video) => observer.observe(video));
-        return () => observer.disconnect();
-    }, []);
+    useAutoplayInView(gridRef);
 
     return (
         <ul className="interaction-grid" ref={gridRef}>

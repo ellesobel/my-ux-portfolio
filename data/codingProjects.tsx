@@ -5,11 +5,13 @@
 import type { ReactNode } from "react";
 import type { CaseFigure, CaseSection, DesignProject } from "./designProjects";
 
-// A big screenshot beside its explanation on a project's detail page.
+// A big screenshot beside its explanation on a project's detail page, or a
+// short looping recording, whose still is then the image.
 export type Highlight = {
     name: string;
     body: ReactNode;
     image: string;
+    video?: string;
     alt: string;
     width: number;
     height: number;
@@ -77,6 +79,7 @@ export const codingProjects: CodingProject[] = [
         ),
         media: "browser",
         image: `${RAT}/explore.jpg`,
+        video: `${RAT}/demos/brush.mp4`,
         features: [
             {
                 name: "Linked Views.",
@@ -119,28 +122,40 @@ export const codingProjects: CodingProject[] = [
             },
             highlights: [
                 {
-                    name: "Brushing and linking",
-                    body: "Drag across either view and the same tracts light up in both.",
-                    image: `${RAT}/brush.jpg`,
-                    alt: "A brushed box on the scatter plot highlights the matching tracts on the map",
-                    width: 2034,
-                    height: 1290,
-                },
-                {
                     name: "A guided story",
                     body: "Three steps set up the views for each finding, so new users know where to start.",
-                    image: `${RAT}/guided.jpg`,
-                    alt: "The guided-view stepper on step 2, Renting, with its finding and the map recolored",
-                    width: 2064,
-                    height: 1290,
+                    image: `${RAT}/demos/guided.jpg`,
+                    video: `${RAT}/demos/guided.mp4`,
+                    alt: "Stepping through the guided view from Income to Renting to Rat mitigation zones as the map recolors and the dots move",
+                    width: 1680,
+                    height: 1260,
+                },
+                {
+                    name: "Brushing and linking",
+                    body: "Drag across either view and the same tracts light up in both.",
+                    image: `${RAT}/demos/brush.jpg`,
+                    video: `${RAT}/demos/brush.mp4`,
+                    alt: "A box dragged on the chart lights up tracts on the map, then a box on the map lights up dots on the chart",
+                    width: 1680,
+                    height: 1058,
                 },
                 {
                     name: "Pin and compare",
-                    body: "Pin a tract, switch measures, and a trail shows where it moved.",
-                    image: `${RAT}/pin.jpg`,
-                    alt: "A pinned tract with its trail from the old position and a detail card under the chart",
-                    width: 2034,
-                    height: 1290,
+                    body: "Pin a tract, switch measures, and a trail shows where it moved. This one fails 92% of its inspections, but few residents call 311.",
+                    image: `${RAT}/demos/pin.jpg`,
+                    video: `${RAT}/demos/pin.mp4`,
+                    alt: "A tract in East Williamsburg is pinned on the chart, and a trail follows it down when the measure switches to 311 complaints",
+                    width: 1680,
+                    height: 1058,
+                },
+                {
+                    name: "A color key that filters",
+                    body: "Click a color to see only those tracts, then outline the zones where the city inspects every block.",
+                    image: `${RAT}/demos/filter.jpg`,
+                    video: `${RAT}/demos/filter.mp4`,
+                    alt: "Clicking red in the color key leaves only low-income, high-failure tracts, then the rat mitigation zones are outlined",
+                    width: 1680,
+                    height: 1058,
                 },
             ],
             sections: [
